@@ -76,3 +76,47 @@ function clearOrder() {
 }
 
 clearButton.addEventListener("click", clearOrder);
+
+// 5. When the form is submitted, check it and show a confirmation
+form.addEventListener("submit", function (event) {
+  event.preventDefault(); // stop the browser reloading the page
+
+  // a. read the name (with spaces trimmed off) and the pick-up time
+  const name = document.querySelector("#name").value.trim();
+  const pickup = document.querySelector("#pickup").value;
+
+  // b. check: no items in the order yet?
+  if (itemCount === 0) {
+    showMessage("Please add at least one item first.", "error");
+    return;
+  }
+
+  // c. check: name or pick-up time empty?
+  if (name === "" || pickup === "") {
+    showMessage("Please enter your name and choose a time.", "error");
+    return;
+  }
+
+  // d. check: name longer than 30 characters?
+  if (name.length > 30) {
+    showMessage("Please use a name of 30 characters or fewer.", "error");
+    return;
+  }
+
+  // e. all good: make an order number from 100 to 999,
+  // show a success message with the name, number and time,
+  // then clear the order and reset the form
+  const orderNumber = Math.floor(Math.random() * 900) + 100;
+  showMessage("Thanks " + name + "! Order #" + orderNumber +
+              " will be ready at " + pickup + ".", "success");
+
+  clearOrder();
+  form.reset();
+});
+
+// 6. Show a message
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+  message.hidden = false;
+}

@@ -54,3 +54,13 @@ My Clear order button did nothing when I clicked it, and the page seemed to relo
 **3. Why did we put the Clear steps in a named function?**
 
 Putting the steps in a function called clearOrder means I can reuse them without writing the same code twice. In Lab 7 I will need to clear the order after a successful form submission, so I can simply call clearOrder() there. It also makes the code easier to read, because the function name explains what that block of code does.
+
+## Week 7 reflection
+
+1. What happened in the red box with the img onerror input, and why?
+
+In the red box, the browser ran the JavaScript and popped up an alert, while the green box just showed the tags as plain text. This happened because innerHTML parses the input as HTML, so the broken img triggered its onerror handler. textContent never parses tags, so it is safe.
+
+2. Why do real websites check input again on the server?
+
+Anyone can open DevTools and delete maxlength or required, or turn off JavaScript, so browser checks only stop honest mistakes. An attacker can also send data straight to the server without using the page at all. That is why real systems validate everything again on the server, which users cannot tamper with.

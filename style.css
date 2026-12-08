@@ -188,3 +188,19 @@ input, select {
 .secondary:hover {
   background: var(--paper);
 }
+.order-box {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.message.success {
+  background: #E3F4E8;
+  color: #1B5E20;
+}
+.message.error {
+  background: #FBE4E4;
+  color: #B71C1C;
+}

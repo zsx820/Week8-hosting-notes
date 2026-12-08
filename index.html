@@ -49,7 +49,10 @@
     </article>
 
 </div>
-        <h2>Your Order</h2>
+</div>
+
+<div class="order-box">
+  <h2>Your Order</h2>
     <ul id="order-list">
         <li class="empty">Nothing added yet.</li>
     </ul>
@@ -57,7 +60,7 @@
     <button type="button" id="clear" class="secondary">Clear order</button>
             <form id="order-form">
             <label for="name">您的姓名</label>
-            <input type="text" id="name" name="name" required>
+            <input type="text" id="name" name="name" maxlength="30" required>
 
             <label for="pickup">取货时间</label>
             <select id="pickup" name="pickup" required>
@@ -69,6 +72,10 @@
             </select>
 
             <button type="submit">下单</button>
+              <p id="message" hidden></p >
+            </div>
+
+            </main>
         </form>
 
         <p id="message" hidden></p >
