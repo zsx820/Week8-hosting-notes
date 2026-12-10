@@ -64,3 +64,13 @@ In the red box, the browser ran the JavaScript and popped up an alert, while the
 2. Why do real websites check input again on the server?
 
 Anyone can open DevTools and delete maxlength or required, or turn off JavaScript, so browser checks only stop honest mistakes. An attacker can also send data straight to the server without using the page at all. That is why real systems validate everything again on the server, which users cannot tamper with.
+
+## Week 8 reflection
+
+1. Describe what happens, step by step, when your phone opens your laptop's IP address and :8000.
+
+When I type http://10.132.254.143:8000 on my phone, the phone's browser first uses the hotspot network to reach my laptop (10.132.254.143) and sends an HTTP GET request to port 8000. The Python server running on my laptop receives the request, reads index.html from the campus-shop folder and sends it back. The phone then parses the HTML, sees it needs style.css and script.js, sends two more requests, and the server returns each file with a 200 status. Finally the phone's browser assembles the three files into the page, and the JavaScript runs locally on the phone.
+
+2. Why does http://localhost:8000 work on your laptop but not on your phone?
+
+Because "localhost" is a special name that always points to "the device making the request" itself. On my laptop, localhost means the laptop, and the Python server is running there, so it opens. On my phone, localhost means the phone, but no web server runs on the phone, so nothing is listening on port 8000 and it can't connect. To open the site from my phone I have to use my laptop's real IP address on the hotspot network (10.132.254.143).
