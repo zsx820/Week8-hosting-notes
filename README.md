@@ -74,3 +74,55 @@ When I type http://10.132.254.143:8000 on my phone, the phone's browser first us
 2. Why does http://localhost:8000 work on your laptop but not on your phone?
 
 Because "localhost" is a special name that always points to "the device making the request" itself. On my laptop, localhost means the laptop, and the Python server is running there, so it opens. On my phone, localhost means the phone, but no web server runs on the phone, so nothing is listening on port 8000 and it can't connect. To open the site from my phone I have to use my laptop's real IP address on the hotspot network (10.132.254.143).
+
+## Week 9 reflection
+
+**1. List, in order, what happens between typing `https://gitee.com` and seeing the page.**
+
+1. The browser checks its cache and the OS hosts file for `gitee.com`.
+2. A DNS query is sent to resolve `gitee.com` to an IP address
+   (I got 180.76.198.77).
+3. The browser opens a TCP connection to that IP on port 443 using the
+   three-way handshake (SYN, SYN-ACK, ACK).
+4. A TLS handshake runs: the client sends Client Hello, the server
+   replies with Server Hello plus its certificate, the browser verifies
+   the certificate against its list of trusted CAs, and both sides agree
+   on a shared session key. This is what turns the connection into HTTPS.
+5. The browser sends an encrypted HTTP GET request for `/`.
+6. The server sends back an encrypted HTTP response containing the HTML,
+   with status 200.
+7. The browser parses the HTML, then requests the CSS, JavaScript and
+   images referenced in it (each of these is its own request/response
+   cycle, visible in the Network tab).
+8. The browser builds the DOM and CSSOM, lays out the page and paints it
+   to the screen.
+
+**2. Why did ping take only a few ms for your phone but much longer for gitee.com?**
+
+My phone was on the same Wi-Fi network as the laptop, so the packets only
+travelled a few metres through the local router. There were almost no hops
+between us, which is why the round trip averaged 7 ms and the TTL came back
+as 64 (barely decremented). gitee.com is a remote server, so the packets had
+to pass through many routers and internet exchange points before reaching the
+data centre and coming back. Each hop adds processing and queuing delay, and
+the physical distance is much greater, so the round trip was longer. The TTL
+of 55 confirmed this: the value had been decremented roughly nine times on
+the way back, meaning about nine routers were involved.
+
+**3. Why POST is not enough to protect a password, and what is.**
+
+POST only changes where the password is placed, not whether it is protected.
+When I switched my test form from GET to POST, the password disappeared from
+the address bar, the browser history and the server log, which is an
+improvement. But the DevTools Payload tab still showed
+`password: Shop123` in plain text, because over plain HTTP the request body
+is sent unencrypted. Anyone on the same network running a packet capture such
+as Wireshark would read it exactly as easily as they read the GET version.
+POST hides the password from casual onlookers, not from attackers.
+
+What actually protects a password is HTTPS. TLS encrypts the entire HTTP
+conversation, including the URL, headers and body, so a packet capture shows
+only ciphertext. HTTPS also authenticates the server with a certificate, which
+stops an attacker from impersonating the site and collecting credentials. On
+top of that, the server should store passwords as salted hashes rather than in
+plain text, so a stolen database does not hand over the real passwords.
