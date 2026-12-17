@@ -126,3 +126,17 @@ only ciphertext. HTTPS also authenticates the server with a certificate, which
 stops an attacker from impersonating the site and collecting credentials. On
 top of that, the server should store passwords as salted hashes rather than in
 plain text, so a stolen database does not hand over the real passwords.
+
+## Week 10 reflection
+
+### 1. When you switched off the Python rule, Python was still running. Why could your phone not reach the shop, while localhost still worked?
+
+The firewall rule was blocking traffic at the network level, not inside Python. My phone connected through the hotspot, which Windows treats as a Public network, so the firewall dropped those packets before they ever reached the Python process. Localhost (127.0.0.1) traffic never leaves the machine and does not pass through the external network interface, so the firewall rule did not apply to it. That is why the shop still worked in my own browser but was unreachable from the phone.
+
+### 2. Explain least privilege using any example.
+
+Least privilege means giving a user, program, or device only the minimum access it needs to do its job, and nothing more. In this lab, the Python web server was allowed to accept connections from the Private network only, not from the Public network. Another example is using a standard user account for everyday work instead of an Administrator account: if that account is compromised, the attacker cannot change system settings or install software, so the damage stays limited.
+
+### 3. Why is deleting a pushed password not enough, and what should you do instead?
+
+Git stores a snapshot of every commit, so deleting a file only creates a new commit that records the deletion. The original commit still contains the password, and anyone who clones the repository can find it with `git log -p` or `git show`, exactly as I did in Step 20 when I recovered "Pencil-Case-999" from commit 9c5c620. If the password is real, the only safe response is to change it immediately so the leaked value stops working, then add the file to `.gitignore` to prevent it happening again.
